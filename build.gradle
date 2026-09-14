@@ -63,7 +63,7 @@ dependencies {
     // NeoForge's Jar-in-Jar resolver deduplicates these libraries across installed mods.
     jarJar(implementation('org.jetbrains.kotlin:kotlin-stdlib:2.3.10')) {
         version {
-            strictly '[2.3.10,2.4.0)'
+            strictly '[2.3.10,3.0.0)'
             prefer '2.3.10'
         }
     }
@@ -130,7 +130,7 @@ tasks.register('prepareProfilerMappings') {
             def connection = new URI(profilerMappingsUrl).toURL().openConnection()
             connection.connectTimeout = 15000
             connection.readTimeout = 30000
-            connection.setRequestProperty('User-Agent', 'Observable-Remake-Gradle/1.0.2')
+            connection.setRequestProperty('User-Agent', 'Observable-Remake-Gradle/1.0.3')
             connection.inputStream.withCloseable { input ->
                 temporary.withOutputStream { output -> input.transferTo(output) }
             }
