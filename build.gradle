@@ -67,21 +67,24 @@ dependencies {
             prefer '2.3.10'
         }
     }
+    // Keep 1.10.0 as the standalone fallback; allow compatible 1.x libraries
+    // supplied by other mods (e.g. KLF 1.13.0) to be selected by Jar-in-Jar.
+    // The upper bound must be consistent across all serialization modules.
     jarJar(implementation('org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.10.0')) {
         version {
-            strictly '[1.10.0,1.11.0)'
+            strictly '[1.10.0,2.0.0)'
             prefer '1.10.0'
         }
     }
     jarJar(implementation('org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.10.0')) {
         version {
-            strictly '[1.10.0,1.11.0)'
+            strictly '[1.10.0,2.0.0)'
             prefer '1.10.0'
         }
     }
     jarJar(implementation('org.jetbrains.kotlinx:kotlinx-serialization-protobuf-jvm:1.10.0')) {
         version {
-            strictly '[1.10.0,1.11.0)'
+            strictly '[1.10.0,2.0.0)'
             prefer '1.10.0'
         }
     }
@@ -130,7 +133,7 @@ tasks.register('prepareProfilerMappings') {
             def connection = new URI(profilerMappingsUrl).toURL().openConnection()
             connection.connectTimeout = 15000
             connection.readTimeout = 30000
-            connection.setRequestProperty('User-Agent', 'Observable-Remake-Gradle/1.0.3')
+            connection.setRequestProperty('User-Agent', 'Observable-Remake-Gradle/1.0.4')
             connection.inputStream.withCloseable { input ->
                 temporary.withOutputStream { output -> input.transferTo(output) }
             }

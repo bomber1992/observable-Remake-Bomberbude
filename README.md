@@ -1,6 +1,6 @@
-# Observable - Remake V1.0.2
+# Observable - Remake V1.0.4
 
-Observable - Remake V1.0.2 by Bomberbude.de for Minecraft 26.1.2 and NeoForge 26.1.2.74 or newer compatible 26.1.2 builds. It provides tick profiling, in-world lag visualization, the Bomberbude profile service and optional AE2 grid-tick profiling.
+Observable - Remake V1.0.4 by Bomberbude.de for Minecraft 26.1.2 and NeoForge 26.1.2.74 or newer compatible 26.1.2 builds. It provides tick profiling, in-world lag visualization, the Bomberbude profile service and optional AE2 grid-tick profiling.
 
 ## Target environment
 
@@ -8,7 +8,7 @@ Observable - Remake V1.0.2 by Bomberbude.de for Minecraft 26.1.2 and NeoForge 26
 - NeoForge **26.1.2.74 or newer within the 26.1.2 line**
 - Java **25**
 
-No separate Kotlin support mod is required. Kotlin and kotlinx.serialization are bundled as NeoForge Jar-in-Jar libraries.
+No separate Kotlin support mod is required. Kotlin and kotlinx.serialization are bundled as NeoForge Jar-in-Jar libraries. Version 1.0.4 permits serialization versions `[1.10.0,2.0.0)` while retaining 1.10.0 as the preferred bundled version. This removes the declared range conflict with KLF requesting 1.13.0 or later within the 1.x line.
 
 ## Preserved functionality
 
@@ -62,9 +62,9 @@ Installing Observable on a client is optional. A client with the mod receives th
 
 ## Validation status
 
-The project compiles against the minimum supported NeoForge build **26.1.2.74**. Generated mod metadata accepts NeoForge versions from **26.1.2.74 inclusive up to, but not including, 26.1.3**. The optional-client distribution preserves the complete profiler, commands, GUI, overlay, mixins and resources from the full port. Its NeoForge payload registration is optional, and every network send is guarded by negotiated-channel availability.
+The project targets the minimum supported NeoForge build **26.1.2.74**. Generated mod metadata accepts NeoForge versions from **26.1.2.74 inclusive up to, but not including, 26.1.3**. The optional-client distribution preserves the complete profiler, commands, GUI, overlay, mixins and resources from the full port. Its NeoForge payload registration is optional, and every network send is guarded by negotiated-channel availability.
 
-The correction package was integrity-checked entry by entry. A fresh Java 25 compilation and runtime boot against every supported NeoForge build was not possible in the packaging environment; see the supplied validation report for the exact scope of verification.
+The 1.0.4 source archive was integrity-checked. A fresh Java 25 build and runtime boot were not possible in the packaging environment; see `VALIDATION-1.0.4.md` for the verification scope and test instructions.
 
 ## License, copyright and upstream
 
@@ -101,7 +101,7 @@ commands and profiling continue to work independently of client installation.
 The standard build produces:
 
 ```text
-Observable-Remake-V1.0.2-NeoForge-26.1.2.74.jar
+Observable-Remake-V1.0.4-NeoForge-26.1.2.74.jar
 ```
 
 The internal mod ID remains `observable` so existing configuration, commands, packets and mixins remain compatible.
